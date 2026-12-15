@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+## Fixed
+- editor config: the edit permission is no longer granted for files in formats that are not editable (doc, odt, txt and others), so such files open for viewing
+
 ## 2.0.0
 ## Added
 - Confluence support
