@@ -210,7 +210,8 @@ public class ConfigServiceImpl extends DefaultConfigService {
                 }
 
                 return Permissions.builder()
-                        .edit(createAttachments.isHavePermission() && deleteAttachments.isHavePermission())
+                        .edit(createAttachments.isHavePermission() && deleteAttachments.isHavePermission()
+                                && getDocumentManager().isEditable(jiraAttachment.getFilename()))
                         .build();
             case CONFLUENCE:
                 ConfluenceFileId confluenceFileId = ConfluenceFileId.parse(fileId);
@@ -238,7 +239,7 @@ public class ConfigServiceImpl extends DefaultConfigService {
                 }
 
                 return Permissions.builder()
-                        .edit(canEdit)
+                        .edit(canEdit && getDocumentManager().isEditable(confluenceAttachment.getTitle()))
                         .build();
             case BITBUCKET:
                 return Permissions.builder()
