@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## 2.0.1
 ## Fixed
 - editor config: the edit permission is no longer granted for files in formats that are not editable (doc, odt, txt and others), so such files open for viewing
 
